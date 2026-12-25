@@ -10,7 +10,7 @@ services:
     runtime: node
     rootDir: backend
     plan: free
-    buildCommand: npm install && npx prisma generate && npm run build
+    buildCommand: npm install && npm run prisma:generate && npm run build
     startCommand: npm run start:prod
     envVars:
       - key: NODE_ENV
