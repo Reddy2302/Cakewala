@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+pgdata/
+uploads/
+test-results/
+playwright-report/
+*.log
+.DS_Store
