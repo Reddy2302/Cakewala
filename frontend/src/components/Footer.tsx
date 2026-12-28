@@ -26,7 +26,7 @@ export function Footer() {
     <footer className="bg-chocolate text-cream/90 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
-          <h3 className="font-serif text-2xl font-semibold text-pastelPink mb-3">Maison Crème</h3>
+          <h3 className="font-serif text-2xl font-semibold text-pastelPink mb-3">Cakeberry</h3>
           <p className="text-sm text-cream/75 leading-relaxed mb-4">
             Handcrafted luxury cakes, French entremets, and bespoke celebration centrepieces baked fresh daily with Belgian couverture and organic dairy.
           </p>
@@ -61,7 +61,7 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-2.5">
               <Mail size={16} className="text-pastelPink shrink-0" />
-              <span>concierge@maisoncreme.in</span>
+              <span>concierge@cakeberry.in</span>
             </li>
             <li>
               <Link to="/track-order" className="text-pastelPink underline">Track Your Cake Order</Link>
@@ -96,7 +96,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-5 px-4 text-center text-xs text-cream/60">
-        © {new Date().getFullYear()} Maison Crème Patisserie. All rights reserved. Crafted with Belgian Chocolate &amp; Love.
+        © {new Date().getFullYear()} Cakeberry Patisserie. All rights reserved. Crafted with Belgian Chocolate &amp; Love.
       </div>
     </footer>
   );

@@ -94,7 +94,7 @@ export function AdminDashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Single-Bakery Control Center</p>
-          <h1 className="font-serif text-4xl font-semibold text-chocolate">Maison Crème Admin Console</h1>
+          <h1 className="font-serif text-4xl font-semibold text-chocolate">Cakeberry Admin Console</h1>
         </div>
       </div>
 
@@ -288,7 +288,7 @@ export function AdminDashboardPage() {
       {tab === 'settings' && (
         <div className="bg-cream rounded-3xl p-7 border border-pastelPink/50 space-y-3 text-sm">
           <h2 className="font-serif text-2xl font-semibold text-chocolate">Bakery Business Settings</h2>
-          <p>Bakery Name: <strong>Maison Crème Patisserie</strong></p>
+          <p>Bakery Name: <strong>Cakeberry</strong></p>
           <p>Base Delivery Charge: <strong>₹99</strong> (Free above ₹1,499)</p>
           <p>GST Rate: <strong>5%</strong></p>
           <p>Serviceable Mumbai, Bengaluru &amp; Delhi Pincodes configured in database.</p>

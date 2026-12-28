@@ -44,14 +44,14 @@ export async function sendOrderConfirmationEmail(
 ) {
   await sendEmail({
     to,
-    subject: `Order Confirmed: ${orderNumber} — Maison Crème Patisserie`,
+    subject: `Order Confirmed: ${orderNumber} — Cakeberry`,
     html: `
       <div style="font-family: Georgia, serif; color: #2B1816; background: #FCF8F3; padding: 32px;">
         <h2 style="color: #4A2C2A;">Thank you for your order, ${customerName}!</h2>
         <p>Your artisanal cake order <strong>${orderNumber}</strong> has been received.</p>
         <p><strong>Total Amount:</strong> ₹${totalAmount}</p>
-        <p>You can track your cake's baking and delivery progress anytime in your Maison Crème dashboard.</p>
-        <p style="color: #C88A7B;">Warmly,<br/>Maison Crème Patisserie</p>
+        <p>You can track your cake's baking and delivery progress anytime in your Cakeberry dashboard.</p>
+        <p style="color: #C88A7B;">Warmly,<br/>Cakeberry Patisserie</p>
       </div>
     `,
   });
@@ -69,7 +69,7 @@ export async function sendOrderStatusEmail(
       <div style="font-family: Georgia, serif; color: #2B1816; background: #FCF8F3; padding: 32px;">
         <h2 style="color: #4A2C2A;">Order ${orderNumber} Status Update</h2>
         <p>Your order status is now: <strong>${status.replace(/_/g, ' ')}</strong>.</p>
-        <p style="color: #C88A7B;">Maison Crème Patisserie</p>
+        <p style="color: #C88A7B;">Cakeberry Patisserie</p>
       </div>
     `,
   });

@@ -27,7 +27,7 @@ export function LoginPage() {
       <div className="bg-cream rounded-3xl p-8 border border-pastelPink/60 shadow-lg space-y-6">
         <div className="text-center">
           <h1 className="font-serif text-4xl font-semibold text-chocolate">Welcome Back</h1>
-          <p className="text-xs text-cocoa/70 mt-1">Sign in to your Maison Crème account</p>
+          <p className="text-xs text-cocoa/70 mt-1">Sign in to your Cakeberry account</p>
         </div>
 
         {error && <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs">{error}</div>}
@@ -74,7 +74,7 @@ export function RegisterPage() {
     <div className="max-w-md mx-auto px-4 py-16">
       <div className="bg-cream rounded-3xl p-8 border border-pastelPink/60 shadow-lg space-y-6">
         <div className="text-center">
-          <h1 className="font-serif text-4xl font-semibold text-chocolate">Join Maison Crème</h1>
+          <h1 className="font-serif text-4xl font-semibold text-chocolate">Join Cakeberry</h1>
           <p className="text-xs text-cocoa/70 mt-1">Earn 50 welcome loyalty points on registration</p>
         </div>
         {error && <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs">{error}</div>}

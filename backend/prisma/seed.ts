@@ -600,7 +600,7 @@ async function main() {
     update: {},
     create: {
       id: 'default',
-      bakeryName: 'Maison Crème Patisserie',
+      bakeryName: 'Cakeberry',
       tagline: 'Artisanal Luxury Cakes & Patisserie',
       announcementText: 'Free Delivery on orders above ₹1,499 • Use WELCOME15 for 15% off your first cake',
       supportEmail: 'concierge@maisoncreme.in',

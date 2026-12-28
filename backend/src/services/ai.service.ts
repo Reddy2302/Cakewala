@@ -64,7 +64,7 @@ export async function getAICakeRecommendations(input: RecommendationInput) {
               {
                 parts: [
                   {
-                    text: `You are the luxury concierge at Maison Crème Patisserie. Recommend from these cakes in 2 warm, concise sentences for query "${input.query || input.occasion || 'celebration'}": ${names}`,
+                    text: `You are the luxury concierge at Cakeberry Patisserie. Recommend from these cakes in 2 warm, concise sentences for query "${input.query || input.occasion || 'celebration'}": ${names}`,
                   },
                 ],
               },
