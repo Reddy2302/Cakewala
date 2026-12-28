@@ -68,9 +68,6 @@ export function Navbar() {
             <span className="font-serif text-2xl font-semibold tracking-tight text-chocolate block leading-none">
               Cakeberry
             </span>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-roseGold font-medium">
-              Artisanal Patisserie
-            </span>
           </div>
         </Link>
 
