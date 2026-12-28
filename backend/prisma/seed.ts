@@ -600,7 +600,7 @@ async function main() {
     update: {
       bakeryName: 'Cakeberry',
       address: 'Doddathoguru, Electronic City Phase 1, Bangalore 560100',
-      serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001', '400050', '110001'],
+      serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001'],
     },
     create: {
       id: 'default',
@@ -610,7 +610,7 @@ async function main() {
       supportEmail: 'concierge@cakeberry.in',
       supportPhone: '+91 98200 12345',
       address: 'Doddathoguru, Electronic City Phase 1, Bangalore 560100',
-      serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001', '400050', '110001'],
+      serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001'],
     },
   });
 

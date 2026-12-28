@@ -556,7 +556,7 @@ model BakerySettings {
   address              String   @default("Doddathoguru, Electronic City Phase 1, Bangalore 560100")
   businessHours        Json     @default("{\"mon\":\"09:00-21:00\",\"tue\":\"09:00-21:00\",\"wed\":\"09:00-21:00\",\"thu\":\"09:00-21:00\",\"fri\":\"09:00-22:00\",\"sat\":\"09:00-22:00\",\"sun\":\"10:00-21:00\"}")
   closedDates          Json     @default("[]")
-  serviceablePincodes  Json     @default("[\"560100\",\"560068\",\"560099\",\"560076\",\"560034\",\"560001\",\"400050\",\"110001\"]")
+  serviceablePincodes  Json     @default("[\"560100\",\"560068\",\"560099\",\"560076\",\"560034\",\"560001\"]")
   baseDeliveryCharge   Decimal  @default(99) @db.Decimal(10, 2)
   freeDeliveryThreshold Decimal @default(1499) @db.Decimal(10, 2)
   minOrderAmount       Decimal  @default(399) @db.Decimal(10, 2)
