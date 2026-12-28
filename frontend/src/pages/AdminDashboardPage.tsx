@@ -291,7 +291,8 @@ export function AdminDashboardPage() {
           <p>Bakery Name: <strong>Cakeberry</strong></p>
           <p>Base Delivery Charge: <strong>₹99</strong> (Free above ₹1,499)</p>
           <p>GST Rate: <strong>5%</strong></p>
-          <p>Serviceable Mumbai, Bengaluru &amp; Delhi Pincodes configured in database.</p>
+          <p>Location: <strong>Doddathoguru, Bangalore 560100</strong></p>
+          <p>Serviceable Bangalore (Doddathoguru 560100), Mumbai &amp; Delhi Pincodes configured in database.</p>
         </div>
       )}
     </div>

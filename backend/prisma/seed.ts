@@ -384,11 +384,11 @@ async function main() {
       label: 'Home',
       recipientName: 'Aria Sharma',
       phone: '+91 98201 55501',
-      line1: '402 Rose Villa, Pali Hill',
-      line2: 'Bandra West',
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      pincode: '400050',
+      line1: '18 Main Road, Doddathoguru',
+      line2: 'Electronic City Phase 1',
+      city: 'Bangalore',
+      state: 'Karnataka',
+      pincode: '560100',
       isDefault: true,
     },
   });
@@ -597,15 +597,20 @@ async function main() {
   // 8. Bakery Settings
   await prisma.bakerySettings.upsert({
     where: { id: 'default' },
-    update: {},
+    update: {
+      bakeryName: 'Cakeberry',
+      address: 'Doddathoguru, Electronic City Phase 1, Bangalore 560100',
+      serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001', '400050', '110001'],
+    },
     create: {
       id: 'default',
       bakeryName: 'Cakeberry',
       tagline: 'Artisanal Luxury Cakes & Patisserie',
       announcementText: 'Free Delivery on orders above ₹1,499 • Use WELCOME15 for 15% off your first cake',
-      supportEmail: 'concierge@maisoncreme.in',
+      supportEmail: 'concierge@cakeberry.in',
       supportPhone: '+91 98200 12345',
-      address: '14 Linking Road, Bandra West, Mumbai 400050',
+      address: 'Doddathoguru, Electronic City Phase 1, Bangalore 560100',
+      serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001', '400050', '110001'],
     },
   });
 

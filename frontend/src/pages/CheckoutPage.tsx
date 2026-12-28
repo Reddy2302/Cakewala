@@ -28,9 +28,9 @@ export function CheckoutPage() {
   const [customerPhone, setCustomerPhone] = useState(user?.phone || '');
 
   const [line1, setLine1] = useState('');
-  const [city, setCity] = useState('Mumbai');
-  const [stateName, setStateName] = useState('Maharashtra');
-  const [pincode, setPincode] = useState('400050');
+  const [city, setCity] = useState('Bangalore');
+  const [stateName, setStateName] = useState('Karnataka');
+  const [pincode, setPincode] = useState('560100');
   const [pincodeOk, setPincodeOk] = useState<boolean | null>(true);
 
   const [deliveryDate, setDeliveryDate] = useState(
@@ -216,7 +216,7 @@ export function CheckoutPage() {
               <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" className="px-4 py-3 rounded-xl bg-ivory border border-pastelPink text-sm" />
               <input value={stateName} onChange={(e) => setStateName(e.target.value)} placeholder="State" className="px-4 py-3 rounded-xl bg-ivory border border-pastelPink text-sm" />
               <div className="sm:col-span-2">
-                <input value={pincode} onChange={(e) => checkPincode(e.target.value)} placeholder="6-Digit Pincode (e.g. 400050)" className="w-full px-4 py-3 rounded-xl bg-ivory border border-pastelPink text-sm" />
+                <input value={pincode} onChange={(e) => checkPincode(e.target.value)} placeholder="6-Digit Pincode (e.g. 560100)" className="w-full px-4 py-3 rounded-xl bg-ivory border border-pastelPink text-sm" />
                 {pincodeOk === false && <p className="text-xs text-red-600 mt-1">Sorry, this pincode is outside our delivery zone.</p>}
                 {pincodeOk === true && <p className="text-xs text-emerald-700 mt-1">Great news! Same-day &amp; scheduled delivery available.</p>}
               </div>

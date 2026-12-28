@@ -48,7 +48,7 @@ export function HomePage() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blush to-pastelPink/70 border border-roseGold/30 text-chocolate text-xs font-semibold tracking-wider uppercase shadow-sm">
               <Sparkles size={14} className="text-roseGold" />
-              Handcrafted Fresh Daily in Mumbai
+              Handcrafted Fresh Daily in Doddathoguru, Bangalore
             </span>
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-chocolate leading-[1.06]">
               Artisanal Cakes for{' '}

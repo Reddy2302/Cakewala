@@ -11,7 +11,7 @@ export function AboutPage() {
           Where French Patisserie Meets Modern Celebration
         </h1>
         <p className="text-base text-cocoa/80 leading-relaxed">
-          Founded in Mumbai by Chef Sneha Reddy, Cakeberry was born from a simple conviction: celebration cakes should be crafted with the same integrity, couverture chocolate, and cultured butter as fine Parisian entremets.
+          Founded in Doddathoguru, Bangalore by Chef Sneha Reddy, Cakeberry was born from a simple conviction: celebration cakes should be crafted with the same integrity, couverture chocolate, and cultured butter as fine Parisian entremets.
         </p>
       </div>
 
