@@ -30,6 +30,7 @@ reviewsRouter.post(
   optionalAuthenticate,
   validateBody(
     z.object({
+      customerName: z.string().min(2).max(80).optional(),
       rating: z.number().int().min(1).max(5),
       comment: z.string().min(3).max(1000),
       productId: z.string().optional(),
@@ -43,7 +44,7 @@ reviewsRouter.post(
         if (!customerRole) throw new AppError('Roles not initialized', 500, 'ROLES_MISSING');
         const guest = await prisma.user.create({
           data: {
-            name: 'Happy Customer',
+            name: req.body.customerName?.trim() || 'Happy Customer',
             email: `guest-${Date.now()}-${crypto.randomBytes(2).toString('hex')}@tastemycake.in`,
             roleId: customerRole.id,
             referralCode: `TMC${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
@@ -158,6 +159,7 @@ reviewsRouter.post(
   optionalAuthenticate,
   validateBody(
     z.object({
+      customerName: z.string().min(2).max(80).optional(),
       rating: z.number().int().min(1).max(5),
       comment: z.string().min(3).max(1000),
       productId: z.string().optional(),
@@ -171,7 +173,7 @@ reviewsRouter.post(
         if (!customerRole) throw new AppError('Roles not initialized', 500, 'ROLES_MISSING');
         const guest = await prisma.user.create({
           data: {
-            name: 'Happy Customer',
+            name: req.body.customerName?.trim() || 'Happy Customer',
             email: `guest-${Date.now()}-${crypto.randomBytes(2).toString('hex')}@tastemycake.in`,
             roleId: customerRole.id,
             referralCode: `TMC${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
@@ -224,6 +226,7 @@ reviewsRouter.post(
   optionalAuthenticate,
   validateBody(
     z.object({
+      customerName: z.string().min(2).max(80).optional(),
       rating: z.number().int().min(1).max(5),
       comment: z.string().min(3).max(1000),
       productId: z.string().optional(),
@@ -237,7 +240,7 @@ reviewsRouter.post(
         if (!customerRole) throw new AppError('Roles not initialized', 500, 'ROLES_MISSING');
         const guest = await prisma.user.create({
           data: {
-            name: 'Happy Customer',
+            name: req.body.customerName?.trim() || 'Happy Customer',
             email: `guest-${Date.now()}-${crypto.randomBytes(2).toString('hex')}@tastemycake.in`,
             roleId: customerRole.id,
             referralCode: `TMC${crypto.randomBytes(3).toString('hex').toUpperCase()}`,

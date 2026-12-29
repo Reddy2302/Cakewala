@@ -6,9 +6,12 @@ import { ArrowRight, Award, Check, Clock, HeartHandshake, Leaf, Sparkles, Star }
 import { apiFetch } from '../services/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
+import { useAuth } from '../contexts/AuthContext';
 
 export function HomePage() {
+  const { user } = useAuth();
   const queryClient = useQueryClient();
+  const [reviewName, setReviewName] = useState(user?.name || '');
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
   const [reviewStatus, setReviewStatus] = useState('');
@@ -51,12 +54,14 @@ export function HomePage() {
       await apiFetch('/reviews/public', {
         method: 'POST',
         body: JSON.stringify({
+          customerName: reviewName.trim() || user?.name || 'Happy Customer',
           productId: reviewableCakes[0]?.id,
           rating: reviewRating,
           comment: reviewComment,
         }),
       });
       setReviewComment('');
+      if (!user) setReviewName('');
       setReviewStatus('Thank you! Your review has been posted.');
       queryClient.invalidateQueries({ queryKey: ['public-reviews'] });
     } catch (err: any) {
@@ -313,6 +318,14 @@ export function HomePage() {
           <div className="bg-ivory/90 rounded-2xl p-6 border border-pastelPink/60">
             <form onSubmit={submitHomeReview} className="space-y-3">
               <h4 className="font-serif text-xl font-semibold text-chocolate">Leave a Review</h4>
+              <input
+                type="text"
+                required
+                value={reviewName}
+                onChange={(e) => setReviewName(e.target.value)}
+                placeholder="Your Name"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
+              />
               <div className="flex items-center gap-1.5">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
