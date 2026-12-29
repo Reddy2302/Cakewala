@@ -44,7 +44,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-pastelPink/40">
       {/* Announcement Bar */}
       <div className="bg-gradient-to-r from-[#4A2C2A] via-[#7A3E48] to-[#C88A7B] text-cream text-xs py-2.5 px-4 text-center tracking-wide shadow-sm">
-        <span className="text-blush font-semibold">✨ Cakeberry Privilege:</span> Complimentary delivery on orders above ₹1,499 • Use code{' '}
+        <span className="text-blush font-semibold">✨ Taste My Cake Privilege:</span> Complimentary delivery on orders above ₹1,499 • Use code{' '}
         <span className="font-bold text-amber-200 underline decoration-amber-200/60">WELCOME15</span> for 15% off your first cake
       </div>
 
@@ -62,11 +62,11 @@ export function Navbar() {
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
           <div className="w-10 h-10 rounded-full bg-blush border border-roseGold/40 flex items-center justify-center text-chocolate font-serif text-xl font-bold shadow-sm group-hover:scale-105 transition">
-            C
+            T
           </div>
           <div>
             <span className="font-serif text-2xl font-semibold tracking-tight text-chocolate block leading-none">
-              Cakeberry
+              Taste My Cake
             </span>
           </div>
         </Link>

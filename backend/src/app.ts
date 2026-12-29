@@ -54,7 +54,7 @@ export function createApp() {
   app.use('/uploads', express.static(path.resolve(process.cwd(), env.uploadsDir)));
 
   app.get('/health', (_req, res) => {
-    res.json({ status: 'ok', service: 'Cakeberry Patisserie API', timestamp: new Date().toISOString() });
+    res.json({ status: 'ok', service: 'Taste My Cake API', timestamp: new Date().toISOString() });
   });
 
   app.use('/api/auth', authRouter);

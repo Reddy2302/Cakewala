@@ -4,5 +4,5 @@ import { env } from './config/env.js';
 const app = createApp();
 
 app.listen(env.port, () => {
-  console.log(`Cakeberry Patisserie API listening on http://localhost:${env.port}`);
+  console.log(`Taste My Cake API listening on http://localhost:${env.port}`);
 });

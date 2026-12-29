@@ -16,7 +16,7 @@ export function AIChatWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      text: 'Bonjour! I am your Cakeberry Patisserie Concierge. Ask me for cake recommendations by occasion, eggless options, or delivery slots.',
+      text: 'Bonjour! I am your Taste My Cake Concierge. Ask me for cake recommendations by occasion, eggless options, or delivery slots.',
     },
   ]);
 

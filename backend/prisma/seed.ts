@@ -598,16 +598,16 @@ async function main() {
   await prisma.bakerySettings.upsert({
     where: { id: 'default' },
     update: {
-      bakeryName: 'Cakeberry',
+      bakeryName: 'Taste My Cake',
       address: 'Doddathoguru, Electronic City Phase 1, Bangalore 560100',
       serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001'],
     },
     create: {
       id: 'default',
-      bakeryName: 'Cakeberry',
+      bakeryName: 'Taste My Cake',
       tagline: 'Artisanal Luxury Cakes & Patisserie',
       announcementText: 'Free Delivery on orders above ₹1,499 • Use WELCOME15 for 15% off your first cake',
-      supportEmail: 'concierge@cakeberry.in',
+      supportEmail: 'concierge@tastemycake.in',
       supportPhone: '+91 98200 12345',
       address: 'Doddathoguru, Electronic City Phase 1, Bangalore 560100',
       serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001'],

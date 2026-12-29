@@ -229,7 +229,7 @@ export function HomePage() {
       {/* Why Choose Us */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">The Cakeberry Standard</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">The Taste My Cake Standard</p>
           <h2 className="font-serif text-4xl font-semibold text-chocolate mt-1">Why Guests Choose Us</h2>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -276,7 +276,7 @@ export function HomePage() {
       {/* Instagram Gallery */}
       <section id="instagram" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
-          <p className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">@cakeberry.patisserie</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">@tastemycake.bangalore</p>
           <h2 className="font-serif text-3xl font-semibold text-chocolate mt-1">Fresh From Our Atelier</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -287,7 +287,7 @@ export function HomePage() {
             'https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=600&q=80',
           ].map((src, i) => (
             <div key={i} className="aspect-square rounded-2xl overflow-hidden border border-pastelPink/40">
-              <img src={src} alt="Cakeberry Gallery" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              <img src={src} alt="Taste My Cake Gallery" loading="lazy" className="w-full h-full object-cover hover:scale-105 transition duration-500" />
             </div>
           ))}
         </div>

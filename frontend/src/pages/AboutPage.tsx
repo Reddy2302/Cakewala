@@ -11,7 +11,7 @@ export function AboutPage() {
           Where French Patisserie Meets Modern Celebration
         </h1>
         <p className="text-base text-cocoa/80 leading-relaxed">
-          Founded in Doddathoguru, Bangalore by Chef Sneha Reddy, Cakeberry was born from a simple conviction: celebration cakes should be crafted with the same integrity, couverture chocolate, and cultured butter as fine Parisian entremets.
+          Founded in Doddathoguru, Bangalore by Chef Sneha Reddy, Taste My Cake was born from a simple conviction: celebration cakes should be crafted with the same integrity, couverture chocolate, and cultured butter as fine Parisian entremets.
         </p>
       </div>
 
@@ -19,7 +19,7 @@ export function AboutPage() {
         <div className="rounded-[2rem] overflow-hidden shadow-xl border-4 border-cream">
           <img
             src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=80"
-            alt="Cakeberry Pastry Chef"
+            alt="Taste My Cake Pastry Chef"
             className="w-full h-96 object-cover"
           />
         </div>
