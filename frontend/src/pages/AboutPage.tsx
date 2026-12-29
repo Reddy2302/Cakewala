@@ -8,10 +8,13 @@ export function AboutPage() {
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-xs uppercase tracking-[0.25em] text-roseGold font-semibold">Our Story</span>
         <h1 className="font-serif text-5xl sm:text-6xl font-semibold text-chocolate">
-          Where French Patisserie Meets Modern Celebration
+          Vibha – Homemade Cakes
         </h1>
         <p className="text-base text-cocoa/80 leading-relaxed">
-          Founded in Doddathoguru, Bangalore by Chef Sneha Reddy, Taste My Cake was born from a simple conviction: celebration cakes should be crafted with the same integrity, couverture chocolate, and cultured butter as fine Parisian entremets.
+          Welcome to Vibha – Homemade Cakes, where every cake tells a story of love, happiness, and sweetness. What started as a passion for baking has grown into a dream of creating beautiful, delicious homemade cakes for life&apos;s sweetest moments.
+        </p>
+        <p className="text-base text-cocoa/80 leading-relaxed">
+          Every cake is freshly prepared with carefully selected ingredients, homemade goodness, and a special touch of love. From birthdays to anniversaries, we make every celebration unforgettable.
         </p>
       </div>
 
