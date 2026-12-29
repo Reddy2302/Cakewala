@@ -36,9 +36,9 @@ export function HomePage() {
   return (
     <div className="space-y-20 pb-10">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF5F7] via-[#FCF8F3] to-[#FADADD]/70 border-b border-pastelPink/60">
-        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-pastelPink/35 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-roseGold/20 blur-3xl" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFE8EE] via-[#FCF8F3] via-[#FFF1DF] to-[#FADADD] border-b border-pastelPink/60">
+        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gradient-to-br from-rose-300/40 to-amber-200/30 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-gradient-to-tl from-roseGold/35 to-pink-300/30 blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -63,13 +63,13 @@ export function HomePage() {
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-chocolate to-[#7A3E48] text-cream font-semibold text-sm hover:from-roseGold hover:to-chocolate transition shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-chocolate via-[#8C3B55] to-roseGold text-cream font-semibold text-sm hover:opacity-95 transition shadow-lg"
               >
                 Shop Now <ArrowRight size={16} />
               </Link>
               <Link
                 to="/customize"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-cream/90 border-2 border-pastelPink text-chocolate font-semibold text-sm hover:bg-blush/60 transition shadow-sm"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-white to-[#FFF0F4] border-2 border-roseGold/40 text-chocolate font-semibold text-sm hover:from-blush/70 hover:to-amber-50 transition shadow-sm"
               >
                 Design Custom Cake
               </Link>
@@ -119,7 +119,7 @@ export function HomePage() {
             <Link
               key={cat.id}
               to={`/shop?category=${cat.slug}`}
-              className="group bg-cream rounded-2xl border border-pastelPink/40 p-3 text-center hover:shadow-lg transition"
+              className="group bg-gradient-to-b from-white to-[#FFF1F5] rounded-2xl border border-pastelPink/50 p-3 text-center hover:shadow-xl hover:border-roseGold/60 hover:-translate-y-1 transition-all"
             >
               <div className="aspect-square rounded-xl overflow-hidden mb-3 bg-blush/20">
                 <img
@@ -157,20 +157,20 @@ export function HomePage() {
 
       {/* Custom Cake Promotion */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[2.5rem] bg-chocolate text-cream overflow-hidden grid lg:grid-cols-2 items-center">
+        <div className="rounded-[2.5rem] bg-gradient-to-r from-[#4A2C2A] via-[#7B334E] to-[#C88A7B] text-cream overflow-hidden grid lg:grid-cols-2 items-center shadow-2xl">
           <div className="p-10 lg:p-16 space-y-5">
-            <span className="text-xs uppercase tracking-[0.25em] text-pastelPink font-semibold">
+            <span className="text-xs uppercase tracking-[0.25em] text-amber-200 font-semibold">
               Bespoke Patisserie Studio
             </span>
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
               Dream It. Customize It. We Bake It.
             </h2>
-            <p className="text-sm sm:text-base text-cream/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
               Choose your sponge flavour, weight, tier shape, Swiss meringue or ganache finish, filling, colour palette, and upload a reference photo. See instant live pricing before checkout.
             </p>
             <Link
               to="/customize"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-pastelPink text-chocolate font-semibold text-sm hover:bg-blush transition"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-pastelPink via-blush to-amber-100 text-chocolate font-semibold text-sm hover:opacity-95 transition shadow-lg"
             >
               Launch Cake Customizer <Sparkles size={16} />
             </Link>

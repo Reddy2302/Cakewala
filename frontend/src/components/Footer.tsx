@@ -23,7 +23,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-chocolate text-cream/90 mt-20">
+    <footer className="bg-gradient-to-br from-[#2B1816] via-[#4A2C2A] to-[#6B2D42] text-cream/90 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <h3 className="font-serif text-2xl font-semibold text-pastelPink mb-3">Taste My Cake</h3>

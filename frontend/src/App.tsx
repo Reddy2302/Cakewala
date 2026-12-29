@@ -33,7 +33,7 @@ export function App() {
       <AuthProvider>
         <CartProvider>
           <BrowserRouter>
-            <div className="min-h-screen flex flex-col bg-ivory text-cocoa">
+            <div className="min-h-screen flex flex-col bg-gradient-to-br from-[#FFF5F7] via-[#FCF8F3] to-[#FFF2E6] text-cocoa">
               <Navbar />
               <main className="flex-1">
                 <Suspense fallback={<div className="p-16 text-center font-serif text-xl text-roseGold">Warming the ovens...</div>}>

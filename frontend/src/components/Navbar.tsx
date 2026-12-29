@@ -43,9 +43,9 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-pastelPink/40">
       {/* Announcement Bar */}
-      <div className="bg-gradient-to-r from-[#4A2C2A] via-[#7A3E48] to-[#C88A7B] text-cream text-xs py-2.5 px-4 text-center tracking-wide shadow-sm">
-        <span className="text-blush font-semibold">✨ Taste My Cake Privilege:</span> Complimentary delivery on orders above ₹1,499 • Use code{' '}
-        <span className="font-bold text-amber-200 underline decoration-amber-200/60">WELCOME15</span> for 15% off your first cake
+      <div className="bg-gradient-to-r from-[#4A2C2A] via-[#8C3B55] via-[#C88A7B] to-[#6B2D42] text-cream text-xs py-2.5 px-4 text-center tracking-wide shadow-sm">
+        <span className="text-amber-200 font-semibold">✨ Taste My Cake Privilege:</span> Complimentary delivery on orders above ₹1,499 • Use code{' '}
+        <span className="font-bold text-white bg-white/15 px-2 py-0.5 rounded-full">WELCOME15</span> for 15% off your first cake
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
@@ -61,11 +61,11 @@ export function Navbar() {
 
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-full bg-blush border border-roseGold/40 flex items-center justify-center text-chocolate font-serif text-xl font-bold shadow-sm group-hover:scale-105 transition">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-300 via-pastelPink to-roseGold border border-white/60 flex items-center justify-center text-chocolate font-serif text-xl font-bold shadow-md group-hover:scale-105 transition">
             T
           </div>
           <div>
-            <span className="font-serif text-2xl font-semibold tracking-tight text-chocolate block leading-none">
+            <span className="font-serif text-2xl font-bold tracking-tight bg-gradient-to-r from-chocolate via-[#8C3B55] to-roseGold bg-clip-text text-transparent block leading-none">
               Taste My Cake
             </span>
           </div>
@@ -179,7 +179,7 @@ export function Navbar() {
           ) : (
             <Link
               to="/login"
-              className="px-4 py-2 rounded-full bg-chocolate text-cream text-xs font-semibold hover:bg-cocoa transition"
+              className="px-5 py-2 rounded-full bg-gradient-to-r from-chocolate via-[#7A3E48] to-roseGold text-cream text-xs font-semibold hover:opacity-95 transition shadow-sm"
             >
               Sign In
             </Link>

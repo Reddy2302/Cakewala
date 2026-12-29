@@ -44,9 +44,9 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
   return (
     <motion.div
-      whileHover={{ y: -4 }}
+      whileHover={{ y: -5 }}
       transition={{ duration: 0.2 }}
-      className="group bg-cream rounded-3xl border border-pastelPink/40 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col"
+      className="group bg-gradient-to-b from-white via-cream to-[#FFF1F4] rounded-3xl border border-pastelPink/60 overflow-hidden shadow-sm hover:shadow-xl hover:border-roseGold/60 transition-all flex flex-col"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-blush/20">
         <Link to={`/product/${product.slug}`}>
@@ -142,7 +142,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           <button
             type="button"
             onClick={handleAdd}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-chocolate text-cream text-xs font-semibold hover:bg-roseGold transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-chocolate via-[#7A3E48] to-roseGold text-cream text-xs font-semibold hover:from-roseGold hover:to-chocolate transition shadow-md"
           >
             <ShoppingBag size={14} /> Add
           </button>
