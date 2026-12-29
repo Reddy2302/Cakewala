@@ -284,3 +284,12 @@ reviewsRouter.patch('/:id/moderate', authenticate, authorize('ADMIN', 'SUPER_ADM
     next(err);
   }
 });
+
+reviewsRouter.delete('/:id', authenticate, authorize('ADMIN', 'SUPER_ADMIN'), async (req, res, next) => {
+  try {
+    await prisma.review.delete({ where: { id: String(req.params.id) } });
+    res.json({ success: true });
+  } catch (err) {
+    next(err);
+  }
+});

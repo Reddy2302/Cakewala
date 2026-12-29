@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, Check, Clock, HeartHandshake, Leaf, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Award, Clock, HeartHandshake, Leaf, Sparkles, Star } from 'lucide-react';
 import { apiFetch } from '../services/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
@@ -35,16 +35,10 @@ export function HomePage() {
     queryFn: () => apiFetch<{ products: Product[] }>('/products?featured=true&limit=4'),
   });
 
-  const { data: reviewsData } = useQuery({
-    queryKey: ['public-reviews'],
-    queryFn: () => apiFetch<{ reviews: any[] }>('/reviews/public'),
-  });
-
   const categories = catData?.categories || [];
   const bestSellers = bestData?.products || [];
   const newArrivals = newData?.products || [];
   const featured = featuredData?.products || [];
-  const publicReviews = reviewsData?.reviews || [];
   const reviewableCakes = bestSellers.length ? bestSellers : featured;
 
   const submitHomeReview = async (e: React.FormEvent) => {
@@ -277,35 +271,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Live Customer Reviews & How to Review */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="text-center max-w-2xl mx-auto">
-          <p className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Verified Guest Feedback</p>
-          <h2 className="font-serif text-4xl font-semibold text-chocolate mt-1">Customer Reviews</h2>
-        </div>
-
-        {publicReviews.length > 0 && (
-          <div className="grid md:grid-cols-3 gap-6">
-            {publicReviews.slice(0, 3).map((r: any) => (
-              <div key={r.id} className="bg-gradient-to-br from-white to-[#FFF3F6] rounded-3xl p-7 border border-pastelPink/60 space-y-3 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-1 text-amber-400">
-                    {[...Array(r.rating)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
-                  </div>
-                  <span className="text-[11px] text-emerald-700 font-semibold inline-flex items-center gap-1">
-                    <Check size={12} /> Verified Buyer
-                  </span>
-                </div>
-                <p className="text-sm text-cocoa/80 italic leading-relaxed">&ldquo;{r.comment}&rdquo;</p>
-                <div>
-                  <p className="font-serif text-lg font-semibold text-chocolate">{r.user?.name}</p>
-                  <p className="text-xs text-roseGold">{r.product?.name}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
+      {/* Customer Feedback Form (Reviews visible only to Admin) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 bg-gradient-to-br from-white via-cream to-[#FFF1F5] rounded-3xl p-7 sm:p-9 border border-pastelPink/60 shadow-sm items-center">
           <div className="space-y-4">
             <span className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Share Your Feedback</span>

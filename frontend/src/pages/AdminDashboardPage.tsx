@@ -315,6 +315,11 @@ export function AdminDashboardPage() {
     queryClient.invalidateQueries({ queryKey: ['admin-reviews'] });
   };
 
+  const deleteReview = async (id: string) => {
+    await apiFetch(`/reviews/${id}`, { method: 'DELETE' });
+    queryClient.invalidateQueries({ queryKey: ['admin-reviews'] });
+  };
+
   const saveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     setSettingsSaved('');
@@ -744,24 +749,33 @@ export function AdminDashboardPage() {
 
           <div className="bg-cream rounded-3xl p-6 border border-pastelPink/60 space-y-3">
             <h2 className="font-serif text-2xl font-semibold text-chocolate flex items-center gap-2">
-              <MessageSquare size={18} className="text-roseGold" /> Review Moderation
+              <MessageSquare size={18} className="text-roseGold" /> Customer Reviews (Admin Only)
             </h2>
             {(reviewsData?.reviews || []).map((r) => (
-              <div key={r.id} className="p-3 rounded-2xl bg-ivory border border-pastelPink/40 text-xs space-y-1.5">
+              <div key={r.id} className="p-3.5 rounded-2xl bg-ivory border border-pastelPink/40 text-xs space-y-2">
                 <div className="flex justify-between font-semibold text-chocolate">
-                  <span>{r.user?.name} on {r.product?.name}</span>
+                  <span>{r.user?.name} — {r.product?.name}</span>
                   <span>{r.rating} ★</span>
                 </div>
                 <p className="text-cocoa/80">{r.comment}</p>
-                <button
-                  type="button"
-                  onClick={() => moderateReview(r.id, !r.isApproved)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-semibold ${
-                    r.isApproved ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-                  }`}
-                >
-                  {r.isApproved ? 'Approved (Click to Hide)' : 'Hidden (Click to Approve)'}
-                </button>
+                <div className="flex items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => moderateReview(r.id, !r.isApproved)}
+                    className={`px-3 py-1 rounded-full text-[11px] font-semibold ${
+                      r.isApproved ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
+                    {r.isApproved ? 'Approved' : 'Hidden'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => deleteReview(r.id)}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-100 text-red-700 text-[11px] font-semibold hover:bg-red-200 transition"
+                  >
+                    <Trash2 size={12} /> Remove
+                  </button>
+                </div>
               </div>
             ))}
             {reviewsData?.reviews?.length === 0 && <p className="text-xs text-cocoa/60">No customer reviews yet.</p>}
