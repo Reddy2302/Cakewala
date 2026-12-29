@@ -1,44 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Heart, Search, ShoppingBag, Sparkles, User as UserIcon, Menu, X, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { Heart, ShoppingBag, Sparkles, User as UserIcon, Menu, X, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
-import { apiFetch } from '../services/api';
 
 export function Navbar() {
   const { user, logout } = useAuth();
   const { totalCount, wishlistIds } = useCart();
-  const navigate = useNavigate();
-  const [searchTerm, setSearchTerm] = useState('');
-  const [suggestions, setSuggestions] = useState<Array<{ id: string; name: string; slug: string; basePrice: string }>>([]);
-  const [showSearch, setShowSearch] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const q = searchTerm.trim();
-    if (q.length < 2) {
-      setSuggestions([]);
-      return;
-    }
-    const timer = setTimeout(async () => {
-      try {
-        const res = await apiFetch<{ suggestions: any[] }>(`/search/suggestions?q=${encodeURIComponent(q)}`);
-        setSuggestions(res.suggestions || []);
-      } catch {
-        setSuggestions([]);
-      }
-    }, 250);
-    return () => clearTimeout(timer);
-  }, [searchTerm]);
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchTerm.trim()) {
-      navigate(`/shop?q=${encodeURIComponent(searchTerm.trim())}`);
-      setShowSearch(false);
-      setSuggestions([]);
-    }
-  };
 
   return (
     <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-pastelPink/40">
@@ -106,46 +75,6 @@ export function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setShowSearch(!showSearch)}
-              className="p-2.5 rounded-full hover:bg-blush/50 text-chocolate transition"
-              aria-label="Search Cakes"
-            >
-              <Search size={19} />
-            </button>
-            {showSearch && (
-              <div className="absolute right-0 mt-3 w-80 bg-cream border border-pastelPink/60 rounded-2xl shadow-xl p-3 z-50">
-                <form onSubmit={handleSearchSubmit} className="flex gap-2">
-                  <input
-                    type="text"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder="Search Belgian chocolate, red velvet..."
-                    className="w-full px-3 py-2 text-sm rounded-xl border border-pastelPink/60 bg-ivory focus:outline-none focus:border-roseGold"
-                    autoFocus
-                  />
-                </form>
-                {suggestions.length > 0 && (
-                  <div className="mt-2 divide-y divide-pastelPink/30">
-                    {suggestions.map((s) => (
-                      <Link
-                        key={s.id}
-                        to={`/product/${s.slug}`}
-                        onClick={() => setShowSearch(false)}
-                        className="flex items-center justify-between py-2 px-2 hover:bg-blush/30 rounded-lg text-sm"
-                      >
-                        <span className="text-cocoa font-medium truncate">{s.name}</span>
-                        <span className="text-roseGold font-semibold ml-2">₹{s.basePrice}</span>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
           <Link
             to="/dashboard?tab=wishlist"
             className="relative p-2.5 rounded-full hover:bg-blush/50 text-chocolate transition"
