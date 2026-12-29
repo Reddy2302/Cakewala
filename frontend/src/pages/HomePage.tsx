@@ -11,7 +11,6 @@ import { useAuth } from '../contexts/AuthContext';
 export function HomePage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const [reviewProductId, setReviewProductId] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
   const [reviewStatus, setReviewStatus] = useState('');
@@ -50,7 +49,7 @@ export function HomePage() {
   const submitHomeReview = async (e: React.FormEvent) => {
     e.preventDefault();
     setReviewStatus('');
-    const targetId = reviewProductId || reviewableCakes[0]?.id;
+    const targetId = reviewableCakes[0]?.id;
     if (!targetId) return;
     try {
       await apiFetch('/reviews', {
@@ -320,26 +319,23 @@ export function HomePage() {
           <div className="bg-ivory/90 rounded-2xl p-6 border border-pastelPink/60">
             {user ? (
               <form onSubmit={submitHomeReview} className="space-y-3">
-                <h4 className="font-serif text-xl font-semibold text-chocolate">Write a Verified Review</h4>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <select
-                    value={reviewProductId || reviewableCakes[0]?.id || ''}
-                    onChange={(e) => setReviewProductId(e.target.value)}
-                    className="px-3 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
-                  >
-                    {reviewableCakes.map((c) => (
-                      <option key={c.id} value={c.id}>{c.name}</option>
-                    ))}
-                  </select>
-                  <select
-                    value={reviewRating}
-                    onChange={(e) => setReviewRating(Number(e.target.value))}
-                    className="px-3 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
-                  >
-                    {[5, 4, 3, 2, 1].map((n) => (
-                      <option key={n} value={n}>{n} Stars</option>
-                    ))}
-                  </select>
+                <h4 className="font-serif text-xl font-semibold text-chocolate">Write a Review</h4>
+                <div className="flex items-center gap-1.5">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setReviewRating(n)}
+                      aria-label={`${n} Stars`}
+                      className="p-1 transition hover:scale-110"
+                    >
+                      <Star
+                        size={22}
+                        className={n <= reviewRating ? 'fill-amber-400 text-amber-400' : 'text-pastelPink'}
+                      />
+                    </button>
+                  ))}
+                  <span className="ml-2 text-xs font-semibold text-chocolate">{reviewRating} / 5 Stars</span>
                 </div>
                 <textarea
                   required
