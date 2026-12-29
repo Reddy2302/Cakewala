@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Heart, Search, ShoppingBag, Sparkles, User as UserIcon, Menu, X, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
@@ -72,15 +72,36 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-cocoa/80">
-          <Link to="/" className="hover:text-chocolate transition">Home</Link>
-          <Link to="/shop" className="hover:text-chocolate transition">Shop Cakes</Link>
-          <Link to="/customize" className="flex items-center gap-1 text-chocolate font-semibold hover:text-roseGold transition">
-            <Sparkles size={15} className="text-roseGold" />
-            Customize Cake
-          </Link>
-          <Link to="/track-order" className="hover:text-chocolate transition">Track Order</Link>
-          <Link to="/about" className="hover:text-chocolate transition">Our Story</Link>
+        <nav className="hidden lg:flex items-center gap-2 text-sm font-medium text-cocoa/80">
+          {[
+            { to: '/', label: 'Home', end: true },
+            { to: '/shop', label: 'Shop Cakes' },
+            { to: '/customize', label: 'Customize Cake', icon: true },
+            { to: '/track-order', label: 'Track Order' },
+            { to: '/about', label: 'Our Story' },
+          ].map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                `px-4 py-2 rounded-full transition flex items-center gap-1.5 ${
+                  isActive
+                    ? 'bg-gradient-to-r from-chocolate via-[#7B334E] to-roseGold text-cream font-semibold shadow-md'
+                    : 'hover:bg-blush/50 hover:text-chocolate'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  {item.icon && (
+                    <Sparkles size={15} className={isActive ? 'text-amber-200' : 'text-roseGold'} />
+                  )}
+                  {item.label}
+                </>
+              )}
+            </NavLink>
+          ))}
         </nav>
 
         {/* Right Actions */}
@@ -189,12 +210,30 @@ export function Navbar() {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="lg:hidden bg-cream border-t border-pastelPink/40 px-6 py-4 space-y-3 text-sm font-medium">
-          <Link to="/" onClick={() => setMobileOpen(false)} className="block py-1">Home</Link>
-          <Link to="/shop" onClick={() => setMobileOpen(false)} className="block py-1">Shop Cakes</Link>
-          <Link to="/customize" onClick={() => setMobileOpen(false)} className="block py-1 text-roseGold font-semibold">Customize Cake</Link>
-          <Link to="/track-order" onClick={() => setMobileOpen(false)} className="block py-1">Track Order</Link>
-          <Link to="/about" onClick={() => setMobileOpen(false)} className="block py-1">Our Story</Link>
+        <div className="lg:hidden bg-cream border-t border-pastelPink/40 px-6 py-4 space-y-2 text-sm font-medium">
+          {[
+            { to: '/', label: 'Home', end: true },
+            { to: '/shop', label: 'Shop Cakes' },
+            { to: '/customize', label: 'Customize Cake' },
+            { to: '/track-order', label: 'Track Order' },
+            { to: '/about', label: 'Our Story' },
+          ].map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              onClick={() => setMobileOpen(false)}
+              className={({ isActive }) =>
+                `block px-4 py-2 rounded-xl transition ${
+                  isActive
+                    ? 'bg-gradient-to-r from-chocolate via-[#7B334E] to-roseGold text-cream font-semibold'
+                    : 'hover:bg-blush/40 text-chocolate'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </div>
       )}
     </header>
