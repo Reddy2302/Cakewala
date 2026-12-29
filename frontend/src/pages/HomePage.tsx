@@ -271,64 +271,66 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Customer Feedback Form (Reviews visible only to Admin) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-8 bg-gradient-to-br from-white via-cream to-[#FFF1F5] rounded-3xl p-7 sm:p-9 border border-pastelPink/60 shadow-sm items-center">
-          <div className="space-y-4">
-            <span className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Share Your Feedback</span>
-            <h3 className="font-serif text-3xl font-semibold text-chocolate">Loved Your Homemade Cake?</h3>
-            <p className="text-sm text-cocoa/80 leading-relaxed">
-              We love hearing from our customers! Select your star rating and leave a quick comment about your Taste My Cake experience.
-            </p>
-          </div>
+      {/* Customer Feedback Form (Hidden for Admin; Admin views reviews in Admin Portal) */}
+      {!(user && ['ADMIN', 'SUPER_ADMIN', 'BAKERY_STAFF'].includes(user.role)) && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-8 bg-gradient-to-br from-white via-cream to-[#FFF1F5] rounded-3xl p-7 sm:p-9 border border-pastelPink/60 shadow-sm items-center">
+            <div className="space-y-4">
+              <span className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Share Your Feedback</span>
+              <h3 className="font-serif text-3xl font-semibold text-chocolate">Loved Your Homemade Cake?</h3>
+              <p className="text-sm text-cocoa/80 leading-relaxed">
+                We love hearing from our customers! Select your star rating and leave a quick comment about your Taste My Cake experience.
+              </p>
+            </div>
 
-          <div className="bg-ivory/90 rounded-2xl p-6 border border-pastelPink/60">
-            <form onSubmit={submitHomeReview} className="space-y-3">
-              <h4 className="font-serif text-xl font-semibold text-chocolate">Leave a Review</h4>
-              <input
-                type="text"
-                required
-                value={reviewName}
-                onChange={(e) => setReviewName(e.target.value)}
-                placeholder="Your Name"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
-              />
-              <div className="flex items-center gap-1.5">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => setReviewRating(n)}
-                    aria-label={`${n} Stars`}
-                    className="p-1 transition hover:scale-110"
-                  >
-                    <Star
-                      size={22}
-                      className={n <= reviewRating ? 'fill-amber-400 text-amber-400' : 'text-pastelPink'}
-                    />
-                  </button>
-                ))}
-                <span className="ml-2 text-xs font-semibold text-chocolate">{reviewRating} / 5 Stars</span>
-              </div>
-              <textarea
-                required
-                rows={3}
-                value={reviewComment}
-                onChange={(e) => setReviewComment(e.target.value)}
-                placeholder="Share how your cake tasted and looked..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
-              />
-              <button
-                type="submit"
-                className="w-full py-3 rounded-full bg-gradient-to-r from-chocolate via-[#7B334E] to-roseGold text-cream text-xs font-semibold hover:opacity-95 transition"
-              >
-                Submit Review
-              </button>
-              {reviewStatus && <p className="text-xs text-roseGold font-medium">{reviewStatus}</p>}
-            </form>
+            <div className="bg-ivory/90 rounded-2xl p-6 border border-pastelPink/60">
+              <form onSubmit={submitHomeReview} className="space-y-3">
+                <h4 className="font-serif text-xl font-semibold text-chocolate">Leave a Review</h4>
+                <input
+                  type="text"
+                  required
+                  value={reviewName}
+                  onChange={(e) => setReviewName(e.target.value)}
+                  placeholder="Your Name"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
+                />
+                <div className="flex items-center gap-1.5">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setReviewRating(n)}
+                      aria-label={`${n} Stars`}
+                      className="p-1 transition hover:scale-110"
+                    >
+                      <Star
+                        size={22}
+                        className={n <= reviewRating ? 'fill-amber-400 text-amber-400' : 'text-pastelPink'}
+                      />
+                    </button>
+                  ))}
+                  <span className="ml-2 text-xs font-semibold text-chocolate">{reviewRating} / 5 Stars</span>
+                </div>
+                <textarea
+                  required
+                  rows={3}
+                  value={reviewComment}
+                  onChange={(e) => setReviewComment(e.target.value)}
+                  placeholder="Share how your cake tasted and looked..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
+                />
+                <button
+                  type="submit"
+                  className="w-full py-3 rounded-full bg-gradient-to-r from-chocolate via-[#7B334E] to-roseGold text-cream text-xs font-semibold hover:opacity-95 transition"
+                >
+                  Submit Review
+                </button>
+                {reviewStatus && <p className="text-xs text-roseGold font-medium">{reviewStatus}</p>}
+              </form>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Instagram Gallery */}
       <section id="instagram" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
