@@ -85,18 +85,9 @@ export function HomePage() {
             <div className="aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-cream">
               <img
                 src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1200&q=85"
-                alt="Luxury Artisanal Celebration Cake"
+                alt="Homemade Celebration Cake"
                 className="w-full h-full object-cover"
               />
-            </div>
-            <div className="absolute -bottom-5 left-6 bg-cream/95 backdrop-blur-md border border-pastelPink rounded-2xl p-4 shadow-xl flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-chocolate font-bold">
-                4.9
-              </div>
-              <div>
-                <p className="text-xs font-bold text-chocolate">Rated 4.9/5 by 2,400+ Guests</p>
-                <p className="text-[11px] text-roseGold">100% Freshly Baked to Order</p>
-              </div>
             </div>
           </motion.div>
         </div>
