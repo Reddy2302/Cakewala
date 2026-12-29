@@ -20,11 +20,12 @@ export function AIChatWidget() {
     },
   ]);
 
-  const sendMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || loading) return;
-    const text = input.trim();
-    setInput('');
+  const sendMessage = async (e: React.FormEvent | null, quickText?: string) => {
+    if (e) e.preventDefault();
+    const raw = quickText ?? input;
+    if (!raw.trim() || loading) return;
+    const text = raw.trim();
+    if (!quickText) setInput('');
     setMessages((prev) => [...prev, { role: 'user', text }]);
     setLoading(true);
     try {
@@ -49,18 +50,31 @@ export function AIChatWidget() {
   return (
     <div className="fixed bottom-6 right-6 z-50">
       {open ? (
-        <div className="w-80 sm:w-96 bg-cream border border-pastelPink rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[500px]">
-          <div className="bg-chocolate text-cream px-5 py-4 flex items-center justify-between">
+        <div className="w-80 sm:w-96 bg-cream border border-pastelPink rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[520px]">
+          <div className="bg-gradient-to-r from-[#4A2C2A] via-[#7B334E] to-[#C88A7B] text-cream px-5 py-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles size={18} className="text-pastelPink" />
+              <Sparkles size={18} className="text-amber-200" />
               <div>
-                <h4 className="font-serif text-base font-semibold">Patisserie Concierge</h4>
-                <p className="text-[11px] text-pastelPink">AI Cake &amp; Occasion Assistant</p>
+                <h4 className="font-serif text-base font-semibold">Cake Concierge</h4>
+                <p className="text-[11px] text-amber-100">AI Cake &amp; Occasion Assistant</p>
               </div>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close Chat">
               <X size={18} />
             </button>
+          </div>
+
+          <div className="px-3 py-2 bg-ivory border-b border-pastelPink/40 flex flex-wrap gap-1.5">
+            {['Eggless birthday cake', 'Custom cake', 'Delivery slots', 'Best sellers'].map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => sendMessage(null, q)}
+                className="px-2.5 py-1 rounded-full bg-blush/60 hover:bg-pastelPink text-[10px] font-semibold text-chocolate transition"
+              >
+                {q}
+              </button>
+            ))}
           </div>
 
           <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-ivory/60">
@@ -116,9 +130,9 @@ export function AIChatWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-chocolate text-cream shadow-xl hover:bg-roseGold transition text-sm font-semibold"
+          className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-[#4A2C2A] via-[#7B334E] to-[#C88A7B] text-cream shadow-xl hover:opacity-95 transition text-sm font-semibold"
         >
-          <MessageCircle size={18} className="text-pastelPink" />
+          <MessageCircle size={18} className="text-amber-200" />
           <span className="hidden sm:inline">Cake Concierge</span>
         </button>
       )}

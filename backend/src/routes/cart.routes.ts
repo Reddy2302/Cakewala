@@ -6,10 +6,8 @@ import { validateBody } from '../middleware/validate.middleware.js';
 
 export const cartRouter = Router();
 
-cartRouter.use(authenticate);
-
 // Get user cart
-cartRouter.get('/cart', async (req, res, next) => {
+cartRouter.get('/cart', authenticate, async (req, res, next) => {
   try {
     let cart = await prisma.cart.findUnique({
       where: { userId: req.user!.userId },
@@ -38,6 +36,7 @@ cartRouter.get('/cart', async (req, res, next) => {
 // Add item to cart
 cartRouter.post(
   '/cart/items',
+  authenticate,
   validateBody(
     z.object({
       productId: z.string(),
@@ -91,6 +90,7 @@ cartRouter.post(
 
 cartRouter.patch(
   '/cart/items/:id',
+  authenticate,
   validateBody(z.object({ quantity: z.number().int().min(1).max(20) })),
   async (req, res, next) => {
     try {
@@ -105,7 +105,7 @@ cartRouter.patch(
   }
 );
 
-cartRouter.delete('/cart/items/:id', async (req, res, next) => {
+cartRouter.delete('/cart/items/:id', authenticate, async (req, res, next) => {
   try {
     await prisma.cartItem.delete({ where: { id: String(req.params.id) } });
     res.json({ success: true });
@@ -115,7 +115,7 @@ cartRouter.delete('/cart/items/:id', async (req, res, next) => {
 });
 
 // Wishlist
-cartRouter.get('/wishlist', async (req, res, next) => {
+cartRouter.get('/wishlist', authenticate, async (req, res, next) => {
   try {
     let wishlist = await prisma.wishlist.findUnique({
       where: { userId: req.user!.userId },
@@ -144,7 +144,7 @@ cartRouter.get('/wishlist', async (req, res, next) => {
   }
 });
 
-cartRouter.post('/wishlist/toggle', validateBody(z.object({ productId: z.string() })), async (req, res, next) => {
+cartRouter.post('/wishlist/toggle', authenticate, validateBody(z.object({ productId: z.string() })), async (req, res, next) => {
   try {
     let wishlist = await prisma.wishlist.findUnique({ where: { userId: req.user!.userId } });
     if (!wishlist) wishlist = await prisma.wishlist.create({ data: { userId: req.user!.userId } });
