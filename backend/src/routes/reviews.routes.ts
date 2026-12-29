@@ -1,7 +1,8 @@
 import { Router } from 'express';
+import crypto from 'crypto';
 import { z } from 'zod';
 import { prisma } from '../config/prisma.js';
-import { authenticate, authorize } from '../middleware/auth.middleware.js';
+import { authenticate, authorize, optionalAuthenticate } from '../middleware/auth.middleware.js';
 import { validateBody } from '../middleware/validate.middleware.js';
 import { AppError } from '../utils/errors.js';
 
@@ -23,6 +24,57 @@ reviewsRouter.get('/public', async (_req, res, next) => {
     next(err);
   }
 });
+
+reviewsRouter.post(
+  '/public',
+  optionalAuthenticate,
+  validateBody(
+    z.object({
+      rating: z.number().int().min(1).max(5),
+      comment: z.string().min(3).max(1000),
+      productId: z.string().optional(),
+    })
+  ),
+  async (req, res, next) => {
+    try {
+      let userId = req.user?.userId;
+      if (!userId) {
+        const customerRole = await prisma.role.findUnique({ where: { name: 'CUSTOMER' } });
+        if (!customerRole) throw new AppError('Roles not initialized', 500, 'ROLES_MISSING');
+        const guest = await prisma.user.create({
+          data: {
+            name: 'Happy Customer',
+            email: `guest-${Date.now()}-${crypto.randomBytes(2).toString('hex')}@tastemycake.in`,
+            roleId: customerRole.id,
+            referralCode: `TMC${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+          },
+        });
+        userId = guest.id;
+      }
+
+      const product = req.body.productId
+        ? await prisma.product.findUnique({ where: { id: req.body.productId } })
+        : await prisma.product.findFirst({ where: { isAvailable: true } });
+      if (!product) throw new AppError('No cake found', 404, 'NOT_FOUND');
+
+      const review = await prisma.review.upsert({
+        where: { productId_userId: { productId: product.id, userId } },
+        update: { rating: req.body.rating, comment: req.body.comment },
+        create: {
+          productId: product.id,
+          userId,
+          rating: req.body.rating,
+          comment: req.body.comment,
+          isVerifiedPurchase: Boolean(req.user),
+        },
+      });
+
+      res.status(201).json({ success: true, review });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
 
 reviewsRouter.post(
   '/',
@@ -101,6 +153,57 @@ reviewsRouter.get('/my', authenticate, async (req, res, next) => {
   }
 });
 
+reviewsRouter.post(
+  '/public',
+  optionalAuthenticate,
+  validateBody(
+    z.object({
+      rating: z.number().int().min(1).max(5),
+      comment: z.string().min(3).max(1000),
+      productId: z.string().optional(),
+    })
+  ),
+  async (req, res, next) => {
+    try {
+      let userId = req.user?.userId;
+      if (!userId) {
+        const customerRole = await prisma.role.findUnique({ where: { name: 'CUSTOMER' } });
+        if (!customerRole) throw new AppError('Roles not initialized', 500, 'ROLES_MISSING');
+        const guest = await prisma.user.create({
+          data: {
+            name: 'Happy Customer',
+            email: `guest-${Date.now()}-${crypto.randomBytes(2).toString('hex')}@tastemycake.in`,
+            roleId: customerRole.id,
+            referralCode: `TMC${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+          },
+        });
+        userId = guest.id;
+      }
+
+      const product = req.body.productId
+        ? await prisma.product.findUnique({ where: { id: req.body.productId } })
+        : await prisma.product.findFirst({ where: { isAvailable: true } });
+      if (!product) throw new AppError('No cake found', 404, 'NOT_FOUND');
+
+      const review = await prisma.review.upsert({
+        where: { productId_userId: { productId: product.id, userId } },
+        update: { rating: req.body.rating, comment: req.body.comment },
+        create: {
+          productId: product.id,
+          userId,
+          rating: req.body.rating,
+          comment: req.body.comment,
+          isVerifiedPurchase: Boolean(req.user),
+        },
+      });
+
+      res.status(201).json({ success: true, review });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
 reviewsRouter.get('/admin', authenticate, authorize('ADMIN', 'SUPER_ADMIN'), async (_req, res, next) => {
   try {
     const reviews = await prisma.review.findMany({
@@ -115,6 +218,57 @@ reviewsRouter.get('/admin', authenticate, authorize('ADMIN', 'SUPER_ADMIN'), asy
     next(err);
   }
 });
+
+reviewsRouter.post(
+  '/public',
+  optionalAuthenticate,
+  validateBody(
+    z.object({
+      rating: z.number().int().min(1).max(5),
+      comment: z.string().min(3).max(1000),
+      productId: z.string().optional(),
+    })
+  ),
+  async (req, res, next) => {
+    try {
+      let userId = req.user?.userId;
+      if (!userId) {
+        const customerRole = await prisma.role.findUnique({ where: { name: 'CUSTOMER' } });
+        if (!customerRole) throw new AppError('Roles not initialized', 500, 'ROLES_MISSING');
+        const guest = await prisma.user.create({
+          data: {
+            name: 'Happy Customer',
+            email: `guest-${Date.now()}-${crypto.randomBytes(2).toString('hex')}@tastemycake.in`,
+            roleId: customerRole.id,
+            referralCode: `TMC${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
+          },
+        });
+        userId = guest.id;
+      }
+
+      const product = req.body.productId
+        ? await prisma.product.findUnique({ where: { id: req.body.productId } })
+        : await prisma.product.findFirst({ where: { isAvailable: true } });
+      if (!product) throw new AppError('No cake found', 404, 'NOT_FOUND');
+
+      const review = await prisma.review.upsert({
+        where: { productId_userId: { productId: product.id, userId } },
+        update: { rating: req.body.rating, comment: req.body.comment },
+        create: {
+          productId: product.id,
+          userId,
+          rating: req.body.rating,
+          comment: req.body.comment,
+          isVerifiedPurchase: Boolean(req.user),
+        },
+      });
+
+      res.status(201).json({ success: true, review });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
 
 reviewsRouter.patch('/:id/moderate', authenticate, authorize('ADMIN', 'SUPER_ADMIN'), async (req, res, next) => {
   try {

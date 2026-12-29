@@ -6,10 +6,8 @@ import { ArrowRight, Award, Check, Clock, HeartHandshake, Leaf, Sparkles, Star }
 import { apiFetch } from '../services/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
-import { useAuth } from '../contexts/AuthContext';
 
 export function HomePage() {
-  const { user } = useAuth();
   const queryClient = useQueryClient();
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
@@ -49,19 +47,17 @@ export function HomePage() {
   const submitHomeReview = async (e: React.FormEvent) => {
     e.preventDefault();
     setReviewStatus('');
-    const targetId = reviewableCakes[0]?.id;
-    if (!targetId) return;
     try {
-      await apiFetch('/reviews', {
+      await apiFetch('/reviews/public', {
         method: 'POST',
         body: JSON.stringify({
-          productId: targetId,
+          productId: reviewableCakes[0]?.id,
           rating: reviewRating,
           comment: reviewComment,
         }),
       });
       setReviewComment('');
-      setReviewStatus('Thank you! Your verified review is now live.');
+      setReviewStatus('Thank you! Your review has been posted.');
       queryClient.invalidateQueries({ queryKey: ['public-reviews'] });
     } catch (err: any) {
       setReviewStatus(err.message || 'Unable to submit review.');
@@ -307,63 +303,49 @@ export function HomePage() {
 
         <div className="grid lg:grid-cols-2 gap-8 bg-gradient-to-br from-white via-cream to-[#FFF1F5] rounded-3xl p-7 sm:p-9 border border-pastelPink/60 shadow-sm items-center">
           <div className="space-y-4">
-            <span className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">How to Leave a Review</span>
+            <span className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Share Your Feedback</span>
             <h3 className="font-serif text-3xl font-semibold text-chocolate">Loved Your Homemade Cake?</h3>
-            <ol className="space-y-2.5 text-sm text-cocoa/80 list-decimal list-inside">
-              <li><strong>Sign in</strong> to your Taste My Cake customer account.</li>
-              <li><strong>Order any cake</strong> from our shop or custom cake studio.</li>
-              <li><strong>Rate &amp; share</strong> your experience right here or on the cake&apos;s page!</li>
-            </ol>
+            <p className="text-sm text-cocoa/80 leading-relaxed">
+              We love hearing from our customers! Select your star rating and leave a quick comment about your Taste My Cake experience.
+            </p>
           </div>
 
           <div className="bg-ivory/90 rounded-2xl p-6 border border-pastelPink/60">
-            {user ? (
-              <form onSubmit={submitHomeReview} className="space-y-3">
-                <h4 className="font-serif text-xl font-semibold text-chocolate">Write a Review</h4>
-                <div className="flex items-center gap-1.5">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      onClick={() => setReviewRating(n)}
-                      aria-label={`${n} Stars`}
-                      className="p-1 transition hover:scale-110"
-                    >
-                      <Star
-                        size={22}
-                        className={n <= reviewRating ? 'fill-amber-400 text-amber-400' : 'text-pastelPink'}
-                      />
-                    </button>
-                  ))}
-                  <span className="ml-2 text-xs font-semibold text-chocolate">{reviewRating} / 5 Stars</span>
-                </div>
-                <textarea
-                  required
-                  rows={3}
-                  value={reviewComment}
-                  onChange={(e) => setReviewComment(e.target.value)}
-                  placeholder="Share how your cake tasted and looked..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
-                />
-                <button
-                  type="submit"
-                  className="w-full py-3 rounded-full bg-gradient-to-r from-chocolate via-[#7B334E] to-roseGold text-cream text-xs font-semibold hover:opacity-95 transition"
-                >
-                  Submit Review
-                </button>
-                {reviewStatus && <p className="text-xs text-roseGold font-medium">{reviewStatus}</p>}
-              </form>
-            ) : (
-              <div className="text-center space-y-3 py-4">
-                <p className="text-sm text-cocoa/80">Sign in to review a cake you&apos;ve ordered from Taste My Cake.</p>
-                <Link
-                  to="/login"
-                  className="inline-block px-7 py-3 rounded-full bg-gradient-to-r from-chocolate via-[#7B334E] to-roseGold text-cream text-xs font-semibold hover:opacity-95 transition"
-                >
-                  Sign In to Write a Review
-                </Link>
+            <form onSubmit={submitHomeReview} className="space-y-3">
+              <h4 className="font-serif text-xl font-semibold text-chocolate">Leave a Review</h4>
+              <div className="flex items-center gap-1.5">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setReviewRating(n)}
+                    aria-label={`${n} Stars`}
+                    className="p-1 transition hover:scale-110"
+                  >
+                    <Star
+                      size={22}
+                      className={n <= reviewRating ? 'fill-amber-400 text-amber-400' : 'text-pastelPink'}
+                    />
+                  </button>
+                ))}
+                <span className="ml-2 text-xs font-semibold text-chocolate">{reviewRating} / 5 Stars</span>
               </div>
-            )}
+              <textarea
+                required
+                rows={3}
+                value={reviewComment}
+                onChange={(e) => setReviewComment(e.target.value)}
+                placeholder="Share how your cake tasted and looked..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
+              />
+              <button
+                type="submit"
+                className="w-full py-3 rounded-full bg-gradient-to-r from-chocolate via-[#7B334E] to-roseGold text-cream text-xs font-semibold hover:opacity-95 transition"
+              >
+                Submit Review
+              </button>
+              {reviewStatus && <p className="text-xs text-roseGold font-medium">{reviewStatus}</p>}
+            </form>
           </div>
         </div>
       </section>
