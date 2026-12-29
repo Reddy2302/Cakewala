@@ -22,19 +22,20 @@ export function AboutPage() {
         <div className="rounded-[2rem] overflow-hidden shadow-xl border-4 border-cream">
           <img
             src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=80"
-            alt="Taste My Cake Pastry Chef"
+            alt="Chef Vibha — Head Pastry Chef at Taste My Cake"
             className="w-full h-96 object-cover"
           />
         </div>
         <div className="space-y-5">
+          <p className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Head Chef &amp; Founder: Chef Vibha</p>
           <h2 className="font-serif text-3xl font-semibold text-chocolate">Our Journey &amp; Baking Philosophy</h2>
           <p className="text-sm text-cocoa/80 leading-relaxed">
-            Every sponge is baked in small batches each morning using organic stone-milled flour, Normandy-style cultured butter, and real fruit compotes simmered in-house. We never use artificial preservatives, premixes, or hydrogenated fats.
+            Led by <strong>Chef Vibha</strong>, every sponge is baked in small batches each morning using organic stone-milled flour, Normandy-style cultured butter, and real fruit compotes simmered in-house. We never use artificial preservatives, premixes, or hydrogenated fats.
           </p>
           <div className="grid grid-cols-2 gap-4 pt-2">
             {[
               { icon: Award, label: '70% Belgian Couverture' },
-              { icon: ChefHat, label: 'Le Cordon Bleu Chefs' },
+              { icon: ChefHat, label: 'Chef Vibha — Head Baker' },
               { icon: Heart, label: '100% Eggless Mastery' },
               { icon: Sparkles, label: 'Bespoke Sugar Artistry' },
             ].map((item) => (
