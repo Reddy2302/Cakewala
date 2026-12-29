@@ -61,7 +61,7 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-2.5">
               <Mail size={16} className="text-pastelPink shrink-0" />
-              <span>concierge@tastemycake.in</span>
+              <span>cakeberry963@gmail.com</span>
             </li>
             <li>
               <Link to="/track-order" className="text-pastelPink underline">Track Your Cake Order</Link>

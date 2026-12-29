@@ -26,7 +26,7 @@ export const env = {
   smtpPort: Number(process.env.SMTP_PORT || 587),
   smtpUser: process.env.SMTP_USER || '',
   smtpPass: process.env.SMTP_PASS || '',
-  emailFrom: process.env.EMAIL_FROM || 'Maison Crème <hello@maisoncreme.in>',
+  emailFrom: process.env.EMAIL_FROM || 'Taste My Cake <cakeberry963@gmail.com>',
   geminiApiKey: process.env.GEMINI_API_KEY || '',
   openaiApiKey: process.env.OPENAI_API_KEY || '',
   whatsappApiToken: process.env.WHATSAPP_API_TOKEN || '',

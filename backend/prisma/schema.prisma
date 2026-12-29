@@ -551,7 +551,7 @@ model BakerySettings {
   tagline              String   @default("Artisanal Luxury Cakes & Patisserie")
   logoUrl              String?
   announcementText     String   @default("Free Delivery on orders above ₹1,499 • Use WELCOME15 for 15% off your first cake")
-  supportEmail         String   @default("concierge@maisoncreme.in")
+  supportEmail         String   @default("cakeberry963@gmail.com")
   supportPhone         String   @default("+91 9008738206")
   address              String   @default("G-01, Sai Avenue, Near Narsimha Swami Temple, 1st-A Cross, Green House Layout, Doddathoguru, Electronic City Phase 1, Bangalore 560100")
   businessHours        Json     @default("{\"mon\":\"09:00-21:00\",\"tue\":\"09:00-21:00\",\"wed\":\"09:00-21:00\",\"thu\":\"09:00-21:00\",\"fri\":\"09:00-22:00\",\"sat\":\"09:00-22:00\",\"sun\":\"10:00-21:00\"}")

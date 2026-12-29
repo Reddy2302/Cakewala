@@ -291,6 +291,7 @@ export function AdminDashboardPage() {
           <p>Bakery Name: <strong>Taste My Cake</strong></p>
           <p>Base Delivery Charge: <strong>₹99</strong> (Free above ₹1,499)</p>
           <p>GST Rate: <strong>5%</strong></p>
+          <p>Email: <strong>cakeberry963@gmail.com</strong></p>
           <p>Phone: <strong>+91 9008738206</strong></p>
           <p>Location: <strong>G-01, Sai Avenue, Near Narsimha Swami Temple, 1st-A Cross, Green House Layout, Doddathoguru, Electronic City Phase 1, Bangalore 560100</strong></p>
           <p>Serviceable Bangalore Pincodes (Doddathoguru 560100 &amp; nearby areas) configured in database.</p>

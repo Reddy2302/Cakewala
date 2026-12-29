@@ -599,6 +599,7 @@ async function main() {
     where: { id: 'default' },
     update: {
       bakeryName: 'Taste My Cake',
+      supportEmail: 'cakeberry963@gmail.com',
       supportPhone: '+91 9008738206',
       address: 'G-01, Sai Avenue, Near Narsimha Swami Temple, 1st-A Cross, Green House Layout, Doddathoguru, Electronic City Phase 1, Bangalore 560100',
       serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001'],
@@ -608,7 +609,7 @@ async function main() {
       bakeryName: 'Taste My Cake',
       tagline: 'Artisanal Luxury Cakes & Patisserie',
       announcementText: 'Free Delivery on orders above ₹1,499 • Use WELCOME15 for 15% off your first cake',
-      supportEmail: 'concierge@tastemycake.in',
+      supportEmail: 'cakeberry963@gmail.com',
       supportPhone: '+91 9008738206',
       address: 'G-01, Sai Avenue, Near Narsimha Swami Temple, 1st-A Cross, Green House Layout, Doddathoguru, Electronic City Phase 1, Bangalore 560100',
       serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001'],
