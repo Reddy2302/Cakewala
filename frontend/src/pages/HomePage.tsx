@@ -48,17 +48,17 @@ export function HomePage() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blush to-pastelPink/70 border border-roseGold/30 text-chocolate text-xs font-semibold tracking-wider uppercase shadow-sm">
               <Sparkles size={14} className="text-roseGold" />
-              Handcrafted Fresh Daily in Doddathoguru, Bangalore
+              Freshly Baked Homemade Cakes • Doddathoguru, Bangalore
             </span>
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-chocolate leading-[1.06]">
-              Artisanal Cakes for{' '}
+              Homemade Cakes Baked with{' '}
               <span className="italic bg-gradient-to-r from-roseGold via-[#B55464] to-chocolate bg-clip-text text-transparent font-medium">
-                Timeless
+                Pure Love
               </span>{' '}
-              Celebrations
+              &amp; Warmth
             </h1>
             <p className="text-base sm:text-lg text-cocoa/80 max-w-xl leading-relaxed">
-              Crafted with 70% Belgian Callebaut chocolate, Madagascar vanilla bean, and organic cultured butter. Same-day delivery &amp; bespoke custom designs.
+              100% preservative-free, made-to-order homemade cakes crafted with rich Belgian chocolate, farm-fresh cream, and your favourite flavours—delivered fresh for every celebration.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
