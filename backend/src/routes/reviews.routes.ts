@@ -7,6 +7,23 @@ import { AppError } from '../utils/errors.js';
 
 export const reviewsRouter = Router();
 
+reviewsRouter.get('/public', async (_req, res, next) => {
+  try {
+    const reviews = await prisma.review.findMany({
+      where: { isApproved: true },
+      orderBy: { createdAt: 'desc' },
+      take: 6,
+      include: {
+        user: { select: { name: true } },
+        product: { select: { name: true, slug: true } },
+      },
+    });
+    res.json({ success: true, reviews });
+  } catch (err) {
+    next(err);
+  }
+});
+
 reviewsRouter.post(
   '/',
   authenticate,

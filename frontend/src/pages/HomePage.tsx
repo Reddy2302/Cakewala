@@ -1,13 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, Clock, HeartHandshake, Leaf, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Award, Check, Clock, HeartHandshake, Leaf, Sparkles, Star } from 'lucide-react';
 import { apiFetch } from '../services/api';
 import { Category, Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
+import { useAuth } from '../contexts/AuthContext';
 
 export function HomePage() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [reviewProductId, setReviewProductId] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewStatus, setReviewStatus] = useState('');
   const { data: catData } = useQuery({
     queryKey: ['categories'],
     queryFn: () => apiFetch<{ categories: Category[] }>('/categories'),
@@ -28,10 +35,39 @@ export function HomePage() {
     queryFn: () => apiFetch<{ products: Product[] }>('/products?featured=true&limit=4'),
   });
 
+  const { data: reviewsData } = useQuery({
+    queryKey: ['public-reviews'],
+    queryFn: () => apiFetch<{ reviews: any[] }>('/reviews/public'),
+  });
+
   const categories = catData?.categories || [];
   const bestSellers = bestData?.products || [];
   const newArrivals = newData?.products || [];
   const featured = featuredData?.products || [];
+  const publicReviews = reviewsData?.reviews || [];
+  const reviewableCakes = bestSellers.length ? bestSellers : featured;
+
+  const submitHomeReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setReviewStatus('');
+    const targetId = reviewProductId || reviewableCakes[0]?.id;
+    if (!targetId) return;
+    try {
+      await apiFetch('/reviews', {
+        method: 'POST',
+        body: JSON.stringify({
+          productId: targetId,
+          rating: reviewRating,
+          comment: reviewComment,
+        }),
+      });
+      setReviewComment('');
+      setReviewStatus('Thank you! Your verified review is now live.');
+      queryClient.invalidateQueries({ queryKey: ['public-reviews'] });
+    } catch (err: any) {
+      setReviewStatus(err.message || 'Unable to submit review.');
+    }
+  };
 
   return (
     <div className="space-y-20 pb-10">
@@ -241,26 +277,98 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-serif text-4xl font-semibold text-chocolate text-center mb-10">Words from Our Guests</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            { name: 'Ananya Kapoor', occasion: 'Wedding Reception', quote: 'Our two-tier Ivory Royale looked straight out of Paris and tasted divine. Every guest asked for the bakery!' },
-            { name: 'Rohan Malhotra', occasion: 'Anniversary', quote: 'Ordered the Rose Gold Heart at 11 AM for midnight delivery—arrived chilled, intact, and unforgettable.' },
-            { name: 'Meera Nair', occasion: 'Birthday', quote: 'The eggless Belgian Dark Chocolate Truffle is hands down the richest, cleanest cake in the city.' },
-          ].map((t) => (
-            <div key={t.name} className="bg-cream rounded-3xl p-7 border border-pastelPink/50 space-y-4">
-              <div className="flex gap-1 text-amber-400">
-                {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
+      {/* Live Customer Reviews & How to Review */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="text-center max-w-2xl mx-auto">
+          <p className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">Verified Guest Feedback</p>
+          <h2 className="font-serif text-4xl font-semibold text-chocolate mt-1">Customer Reviews</h2>
+        </div>
+
+        {publicReviews.length > 0 && (
+          <div className="grid md:grid-cols-3 gap-6">
+            {publicReviews.slice(0, 3).map((r: any) => (
+              <div key={r.id} className="bg-gradient-to-br from-white to-[#FFF3F6] rounded-3xl p-7 border border-pastelPink/60 space-y-3 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-1 text-amber-400">
+                    {[...Array(r.rating)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
+                  </div>
+                  <span className="text-[11px] text-emerald-700 font-semibold inline-flex items-center gap-1">
+                    <Check size={12} /> Verified Buyer
+                  </span>
+                </div>
+                <p className="text-sm text-cocoa/80 italic leading-relaxed">&ldquo;{r.comment}&rdquo;</p>
+                <div>
+                  <p className="font-serif text-lg font-semibold text-chocolate">{r.user?.name}</p>
+                  <p className="text-xs text-roseGold">{r.product?.name}</p>
+                </div>
               </div>
-              <p className="text-sm text-cocoa/80 italic leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
-              <div>
-                <p className="font-serif text-lg font-semibold text-chocolate">{t.name}</p>
-                <p className="text-xs text-roseGold">{t.occasion}</p>
+            ))}
+          </div>
+        )}
+
+        <div className="grid lg:grid-cols-2 gap-8 bg-gradient-to-br from-white via-cream to-[#FFF1F5] rounded-3xl p-7 sm:p-9 border border-pastelPink/60 shadow-sm items-center">
+          <div className="space-y-4">
+            <span className="text-xs uppercase tracking-[0.2em] text-roseGold font-semibold">How to Leave a Review</span>
+            <h3 className="font-serif text-3xl font-semibold text-chocolate">Loved Your Homemade Cake?</h3>
+            <ol className="space-y-2.5 text-sm text-cocoa/80 list-decimal list-inside">
+              <li><strong>Sign in</strong> to your Taste My Cake customer account.</li>
+              <li><strong>Order any cake</strong> from our shop or custom cake studio.</li>
+              <li><strong>Rate &amp; share</strong> your experience right here or on the cake&apos;s page!</li>
+            </ol>
+          </div>
+
+          <div className="bg-ivory/90 rounded-2xl p-6 border border-pastelPink/60">
+            {user ? (
+              <form onSubmit={submitHomeReview} className="space-y-3">
+                <h4 className="font-serif text-xl font-semibold text-chocolate">Write a Verified Review</h4>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <select
+                    value={reviewProductId || reviewableCakes[0]?.id || ''}
+                    onChange={(e) => setReviewProductId(e.target.value)}
+                    className="px-3 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
+                  >
+                    {reviewableCakes.map((c) => (
+                      <option key={c.id} value={c.id}>{c.name}</option>
+                    ))}
+                  </select>
+                  <select
+                    value={reviewRating}
+                    onChange={(e) => setReviewRating(Number(e.target.value))}
+                    className="px-3 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
+                  >
+                    {[5, 4, 3, 2, 1].map((n) => (
+                      <option key={n} value={n}>{n} Stars</option>
+                    ))}
+                  </select>
+                </div>
+                <textarea
+                  required
+                  rows={3}
+                  value={reviewComment}
+                  onChange={(e) => setReviewComment(e.target.value)}
+                  placeholder="Share how your cake tasted and looked..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-pastelPink text-xs"
+                />
+                <button
+                  type="submit"
+                  className="w-full py-3 rounded-full bg-gradient-to-r from-chocolate via-[#7B334E] to-roseGold text-cream text-xs font-semibold hover:opacity-95 transition"
+                >
+                  Submit Review
+                </button>
+                {reviewStatus && <p className="text-xs text-roseGold font-medium">{reviewStatus}</p>}
+              </form>
+            ) : (
+              <div className="text-center space-y-3 py-4">
+                <p className="text-sm text-cocoa/80">Sign in to review a cake you&apos;ve ordered from Taste My Cake.</p>
+                <Link
+                  to="/login"
+                  className="inline-block px-7 py-3 rounded-full bg-gradient-to-r from-chocolate via-[#7B334E] to-roseGold text-cream text-xs font-semibold hover:opacity-95 transition"
+                >
+                  Sign In to Write a Review
+                </Link>
               </div>
-            </div>
-          ))}
+            )}
+          </div>
         </div>
       </section>
 
