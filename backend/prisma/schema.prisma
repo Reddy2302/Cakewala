@@ -552,8 +552,8 @@ model BakerySettings {
   logoUrl              String?
   announcementText     String   @default("Free Delivery on orders above ₹1,499 • Use WELCOME15 for 15% off your first cake")
   supportEmail         String   @default("concierge@maisoncreme.in")
-  supportPhone         String   @default("+91 98200 12345")
-  address              String   @default("Doddathoguru, Electronic City Phase 1, Bangalore 560100")
+  supportPhone         String   @default("+91 9008738206")
+  address              String   @default("G-01, Sai Avenue, Near Narsimha Swami Temple, 1st-A Cross, Green House Layout, Doddathoguru, Electronic City Phase 1, Bangalore 560100")
   businessHours        Json     @default("{\"mon\":\"09:00-21:00\",\"tue\":\"09:00-21:00\",\"wed\":\"09:00-21:00\",\"thu\":\"09:00-21:00\",\"fri\":\"09:00-22:00\",\"sat\":\"09:00-22:00\",\"sun\":\"10:00-21:00\"}")
   closedDates          Json     @default("[]")
   serviceablePincodes  Json     @default("[\"560100\",\"560068\",\"560099\",\"560076\",\"560034\",\"560001\"]")

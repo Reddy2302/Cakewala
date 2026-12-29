@@ -53,11 +53,11 @@ export function Footer() {
           <ul className="space-y-3 text-sm text-cream/75">
             <li className="flex items-start gap-2.5">
               <MapPin size={16} className="text-pastelPink shrink-0 mt-0.5" />
-              <span>Doddathoguru, Electronic City Phase 1, Bangalore 560100</span>
+              <span>G-01, Sai Avenue, Near Narsimha Swami Temple, 1st-A Cross, Green House Layout, Doddathoguru, Electronic City Phase 1, Bangalore 560100</span>
             </li>
             <li className="flex items-center gap-2.5">
               <Phone size={16} className="text-pastelPink shrink-0" />
-              <span>+91 98200 12345</span>
+              <span>+91 9008738206</span>
             </li>
             <li className="flex items-center gap-2.5">
               <Mail size={16} className="text-pastelPink shrink-0" />

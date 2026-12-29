@@ -351,7 +351,7 @@ async function main() {
       email: 'admin@maisoncreme.in',
       passwordHash: adminHash,
       name: 'Sneha Reddy (Owner)',
-      phone: '+91 98200 12345',
+      phone: '+91 9008738206',
       roleId: adminRole.id,
       isEmailVerified: true,
       referralCode: 'MAISONADMIN',
@@ -599,7 +599,8 @@ async function main() {
     where: { id: 'default' },
     update: {
       bakeryName: 'Taste My Cake',
-      address: 'Doddathoguru, Electronic City Phase 1, Bangalore 560100',
+      supportPhone: '+91 9008738206',
+      address: 'G-01, Sai Avenue, Near Narsimha Swami Temple, 1st-A Cross, Green House Layout, Doddathoguru, Electronic City Phase 1, Bangalore 560100',
       serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001'],
     },
     create: {
@@ -608,8 +609,8 @@ async function main() {
       tagline: 'Artisanal Luxury Cakes & Patisserie',
       announcementText: 'Free Delivery on orders above ₹1,499 • Use WELCOME15 for 15% off your first cake',
       supportEmail: 'concierge@tastemycake.in',
-      supportPhone: '+91 98200 12345',
-      address: 'Doddathoguru, Electronic City Phase 1, Bangalore 560100',
+      supportPhone: '+91 9008738206',
+      address: 'G-01, Sai Avenue, Near Narsimha Swami Temple, 1st-A Cross, Green House Layout, Doddathoguru, Electronic City Phase 1, Bangalore 560100',
       serviceablePincodes: ['560100', '560068', '560099', '560076', '560034', '560001'],
     },
   });
