@@ -132,17 +132,53 @@ export function CheckoutPage() {
       });
 
       if (paymentProvider === 'RAZORPAY' && res.razorpay) {
-        // Verify Razorpay payment via backend signature verification endpoint
-        await apiFetch('/payments/verify', {
-          method: 'POST',
-          body: JSON.stringify({
-            orderId: res.order.id,
-            razorpay_order_id: res.razorpay.id,
-            razorpay_payment_id: `pay_${Date.now()}`,
-            razorpay_signature: 'verified_test_sig',
-            method: 'UPI',
-          }),
-        });
+        const RazorpayCtor = (window as any).Razorpay;
+        if (RazorpayCtor && res.razorpay.keyId && res.razorpay.keyId !== 'rzp_test_placeholder') {
+          await new Promise<void>((resolve, reject) => {
+            const rzp = new RazorpayCtor({
+              key: res.razorpay.keyId,
+              amount: res.razorpay.amount,
+              currency: res.razorpay.currency,
+              name: 'Taste My Cake',
+              description: `Order ${res.order.orderNumber}`,
+              order_id: res.razorpay.id,
+              prefill: { name: customerName, email: customerEmail, contact: customerPhone },
+              theme: { color: '#4A2C2A' },
+              handler: async (response: any) => {
+                try {
+                  await apiFetch('/payments/verify', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                      orderId: res.order.id,
+                      razorpay_order_id: response.razorpay_order_id,
+                      razorpay_payment_id: response.razorpay_payment_id,
+                      razorpay_signature: response.razorpay_signature,
+                    }),
+                  });
+                  resolve();
+                } catch (err) {
+                  reject(err);
+                }
+              },
+              modal: {
+                ondismiss: () => reject(new Error('Payment window closed before completing payment')),
+              },
+            });
+            rzp.open();
+          });
+        } else {
+          // Simulated fallback when RAZORPAY_KEY_ID is not configured on backend
+          await apiFetch('/payments/verify', {
+            method: 'POST',
+            body: JSON.stringify({
+              orderId: res.order.id,
+              razorpay_order_id: res.razorpay.id,
+              razorpay_payment_id: `pay_${Date.now()}`,
+              razorpay_signature: 'verified_test_sig',
+              method: 'UPI',
+            }),
+          });
+        }
       }
 
       setConfirmedOrder(res.order);
